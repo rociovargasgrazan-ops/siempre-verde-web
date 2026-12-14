@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siempre Verde | Ponele verde a tu jardín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-principal: #10A85B;
+      --verde-oscuro: #0b7a41;
+      --verde-salvia: #A8D5BA;
+      --verde-fondo: #f3faf6;
+      --texto-oscuro: #1f2933;
+      --texto-suave: #52606d;
+      --blanco: #ffffff;
+      --sombra: 0 10px 25px rgba(16, 168, 91, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--texto-oscuro);
+      background-color: var(--blanco);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand-title { font-family: 'Montserrat', sans-serif; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--verde-salvia);
+      padding: 0.75rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-box { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .logo-box img { height: 52px; width: auto; border-radius: 8px; }
+    .logo-text strong { display: block; color: var(--verde-principal); font-size: 1.25rem; line-height: 1.1; }
+    .logo-text span { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto-suave); }
+
+    nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--texto-oscuro);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--verde-principal); }
+
+    .btn-wsp-nav {
+      background: var(--verde-principal);
+      color: var(--blanco) !important;
+      padding: 0.55rem 1.1rem;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+    .btn-wsp-nav:hover { background: var(--verde-oscuro); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(15, 38, 25, 0.68), rgba(15, 38, 25, 0.68)),
+                  url('img/cesped-detalle.jpeg') center/cover no-repeat;
+      color: var(--blanco);
+      text-align: center;
+      padding: 5.5rem 6%;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--verde-principal);
+      color: var(--blanco);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 1rem; font-weight: 800; }
+    .hero p { max-width: 680px; margin: 0 auto 2rem; font-size: 1.15rem; color: #e6f4ec; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      transition: transform 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary { background: var(--verde-principal); color: var(--blanco); }
+    .btn-primary:hover { background: var(--verde-oscuro); transform: translateY(-2px); }
+    .btn-secondary { background: var(--blanco); color: var(--verde-oscuro); }
+    .btn-secondary:hover { background: var(--verde-fondo); transform: translateY(-2px); }
+
+    /* Secciones generales */
+    section { padding: 4.5rem 6%; }
+    .bg-soft { background-color: var(--verde-fondo); }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 3rem; }
+    .section-header h2 { font-size: 2rem; color: var(--texto-oscuro); margin-bottom: 0.6rem; }
+    .section-header p { color: var(--texto-suave); }
+
+    /* Servicios */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--blanco);
+      border: 1px solid #d9ebe0;
+      border-top: 5px solid var(--verde-principal);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--verde-oscuro); }
+    .service-card p { font-size: 0.95rem; color: var(--texto-suave); margin-bottom: 1.25rem; }
+    .price-tag {
+      display: inline-block;
+      background: var(--verde-fondo);
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    .card-link {
+      color: var(--verde-principal);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Calculadora */
+    .calc-container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--blanco);
+      border-radius: 18px;
+      box-shadow: var(--sombra);
+      border: 2px solid var(--verde-salvia);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      overflow: hidden;
+    }
+    .calc-inputs { padding: 2.2rem; }
+    .calc-result {
+      background: var(--verde-principal);
+      color: var(--blanco);
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .tab-btn {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid var(--verde-principal);
+      background: var(--blanco);
+      color: var(--verde-principal);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--verde-principal); color: var(--blanco); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .total-display { font-size: 2.3rem; font-weight: 800; font-family: 'Montserrat', sans-serif; margin: 0.4rem 0; }
+    .calc-note { font-size: 0.85rem; opacity: 0.95; margin-bottom: 1.3rem; line-height: 1.45; }
+    .discount-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    /* Galería Antes y Después */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .project-card {
+      background: var(--blanco);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 1px solid #e2ece6;
+    }
+    .ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #eee; }
+    .ba-item { position: relative; height: 240px; }
+    .ba-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ba-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--blanco);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .ba-label.after { background: var(--verde-principal); }
+    .project-info { padding: 1.25rem; }
+    .project-info h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .project-info p { font-size: 0.9rem; color: var(--texto-suave); }
+
+    /* Zonas y Mapa */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1150px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .zone-list { list-style: none; }
+    .zone-list li {
+      background: var(--blanco);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
+      border-left: 4px solid var(--verde-principal);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+    .map-frame {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: var(--sombra);
+    }
+
+    /* Footer */
+    footer {
+      background: #14281d;
+      color: #d9ebe0;
+      text-align: center;
+      padding: 3rem 6%;
+    }
+    footer h3 { color: var(--blanco); margin-bottom: 0.5rem; }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin: 1.25rem 0; flex-wrap: wrap; }
+    .footer-links a { color: var(--verde-salvia); text-decoration: none; font-weight: 600; }
+
+    /* Botón flotante WhatsApp */
+    .wsp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25D366;
+      color: var(--blanco);
+      padding: 0.85rem 1.3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+    }
+    .wsp-float:hover { background: #1ebe5d; }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <a href="#" class="logo-box">
+      <img src="img/logo.jpeg" alt="Siempre Verde Logo" onerror="this.style.display='none'">
+      <div class="logo-text">
+        <strong>Siempre Verde</strong>
+        <span>Ponele verde a tu jardín</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#calculadora">Calculadora m²</a>
+      <a href="#trabajos">Antes y Después</a>
+      <a href="#zonas">Envíos y Zonas</a>
+      <a href="https://wa.me/5491157374882?text=Hola%20Siempre%20Verde!%20Quisiera%20pedir%20un%20presupuesto%20sin%20cargo." target="_blank" class="btn-wsp-nav">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <span class="badge">Presupuesto sin cargo</span>
+    <h1>Transformamos tu espacio exterior en un jardín impecable</h1>
+    <p>Venta y colocación de grama bahiana de primera calidad, nivelación de terrenos, poda en general y mantenimiento integral en Zona Oeste y alrededores.</p>
+    <div class="hero-actions">
+      <a href="#calculadora" class="btn-primary">Calcular m² de Grama Bahiana</a>
+      <a href="https://wa.me/5491157374882?text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20un%20trabajo." target="_blank" class="btn-secondary">Consultar por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="section-header">
+      <h2>Nuestros Servicios</h2>
+      <p>Soluciones completas para parques, patios, quinchos y espacios verdes. Todos los presupuestos son sin cargo.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div>
+          <span class="price-tag">$9.500 / m² (Grama)</span>
+          <h3>Venta y Colocación de Grama Bahiana</h3>
+          <p>Panes frescos y tupidos listos para colocar. Opción de compra por metro cuadrado o servicio completo con preparación y colocación.</p>
+        </div>
+        <a href="#calculadora" class="card-link">Calcular metros cuadrados →</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="price-tag">Presupuesto sin cargo</span>
+          <h3>Poda en General y Extracción de Árboles</h3>
+          <p>Poda de formación, limpieza, despeje de cableado y extracción segura. Cotizamos según altura, especie y ubicación.</p>
+        </div>
+        <a href="https://wa.me/5491157374882?text=Hola!%20Quisiera%20pedir%20presupuesto%20para%20poda%20o%20extracci%C3%B3n%20de%20%C3%A1rboles." target="_blank" class="card-link">Cotizar por WhatsApp →</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="price-tag">Presupuesto sin cargo</span>
+          <h3>Nivelación de Terrenos</h3>
+          <p>Limpieza de escombros, aporte de tierra negra fértil y emparejamiento del suelo para asegurar un drenaje correcto y césped parejo.</p>
+        </div>
+        <a href="https://wa.me/5491157374882?text=Hola!%20Necesito%20presupuesto%20para%20nivelaci%C3%B3n%20de%20terreno." target="_blank" class="card-link">Cotizar por WhatsApp →</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="price-tag">Presupuesto sin cargo</span>
+          <h3>Diseño de Jardines</h3>
+          <p>Planificación estética y funcional de patios, canteros y bordes de pileta adaptados a la luz y uso de cada espacio.</p>
+        </div>
+        <a href="https://wa.me/5491157374882?text=Hola!%20Quisiera%20consultar%20por%20dise%C3%B1o%20de%20jard%C3%ADn." target="_blank" class="card-link">Cotizar por WhatsApp →</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="price-tag">Presupuesto sin cargo</span>
+          <h3>Mantenimiento de Espacios Verdes</h3>
+          <p>Corte periódico, bordeado, desmalezado y cuidado integral para mantener tu jardín siempre prolijo todo el año.</p>
+        </div>
+        <a href="https://wa.me/5491157374882?text=Hola!%20Quisiera%20consultar%20por%20mantenimiento%20de%20espacios%20verdes." target="_blank" class="card-link">Cotizar por WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA DE CÉSPED -->
+  <section id="calculadora" class="bg-soft">
+    <div class="section-header">
+      <h2>Calculadora de Grama Bahiana</h2>
+      <p>Calculá al instante cuántos metros cuadrados necesitás y obtené un estimado de referencia.</p>
+    </div>
+
+    <div class="calc-container">
+      <div class="calc-inputs">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tab-m2" onclick="cambiarModo('m2')">Sé los m²</button>
+          <button type="button" class="tab-btn" id="tab-medidas" onclick="cambiarModo('medidas')">Largo × Ancho</button>
+        </div>
+
+        <div id="input-m2" class="form-group">
+          <label for="metros">Superficie total en m²</label>
+          <input type="number" id="metros" min="1" value="20" oninput="calcular()">
+        </div>
+
+        <div id="input-medidas" style="display: none;">
+          <div class="form-group">
+            <label for="largo">Largo del terreno (metros)</label>
+            <input type="number" id="largo" min="0.5" step="0.5" value="5" oninput="calcular()">
+          </div>
+          <div class="form-group">
+            <label for="ancho">Ancho del terreno (metros)</label>
+            <input type="number" id="ancho" min="0.5" step="0.5" value="4" oninput="calcular()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalidad">Modalidad de servicio</label>
+          <select id="modalidad" onchange="calcular()">
+            <option value="solo-venta">Solo compra de panes de Grama Bahiana</option>
+            <option value="con-colocacion">Compra + Colocación (consultar rango)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <span style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Superficie calculada: <strong id="res-m2">20 m²</strong></span>
+        <div class="total-display" id="res-precio">$190.000</div>
+        <div class="discount-badge" id="aviso-mayorista">✨ ¡Superás los 50 m²! Consultá por descuento por cantidad.</div>
+        <p class="calc-note" id="nota-precio">
+          Valor de referencia solo material ($9.500/m²). El costo de envío se cotiza según zona y cantidad.
+        </p>
+        <a id="btn-pedir-calc" href="#" target="_blank" class="btn-secondary" style="justify-content: center;">
+          Enviar cálculo por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA ANTES Y DESPUÉS -->
+  <section id="trabajos">
+    <div class="section-header">
+      <h2>Trabajos Realizados: Antes y Después</h2>
+      <p>Resultados reales de nivelación y colocación de grama bahiana en patios y sectores de pileta.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="project-card">
+        <div class="ba-pair">
+          <div class="ba-item">
+            <img src="img/quincho-antes.jpeg" alt="Antes quincho y pileta">
+            <span class="ba-label">Antes</span>
+          </div>
+          <div class="ba-item">
+            <img src="img/quincho-despues.jpeg" alt="Después quincho y pileta con grama bahiana">
+            <span class="ba-label after">Después</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Quincho y Sector de Pileta</h3>
+          <p>Limpieza de obra, nivelación de suelo y colocación integral de grama bahiana alrededor del quincho y solárium.</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="ba-pair">
+          <div class="ba-item">
+            <img src="img/patio-antes.jpeg" alt="Antes patio interno preparado con tierra">
+            <span class="ba-label">Antes</span>
+          </div>
+          <div class="ba-item">
+            <img src="img/patio-despues.jpeg" alt="Después patio interno con césped colocado">
+            <span class="ba-label after">Después</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Patio Interno y Cantero Lateral</h3>
+          <p>Preparación de base de tierra negra nivelada y colocación prolija de panes de grama bahiana.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONAS Y ENVÍOS -->
+  <section id="zonas" class="bg-soft">
+    <div class="section-header">
+      <h2>Zonas de Cobertura y Envíos</h2>
+      <p>Salimos desde <strong>Merlo Norte</strong> hacia toda Zona Oeste y alrededores.</p>
+    </div>
+
+    <div class="zones-grid">
+      <ul class="zone-list">
+        <li>
+          <strong>Zona 1 — Cercanía inmediata (Merlo Norte y alrededores):</strong><br>
+          Merlo, San Antonio de Padua, Ituzaingó, Paso del Rey, Moreno, Castelar y Morón. <em>Envío económico o bonificado según cantidad de m².</em>
+        </li>
+        <li>
+          <strong>Zona 2 — Resto de Zona Oeste:</strong><br>
+          Haedo, Ramos Mejía, Hurlingham, El Palomar, General Rodríguez y Marcos Paz. <em>Costo de flete accesible a consultar.</em>
+        </li>
+        <li>
+          <strong>Zona 3 — CABA, Zona Norte y Zona Sur:</strong><br>
+          Realizamos entregas y obras grandes programadas. <em>Envío a cotizar según distancia y volumen.</em>
+        </li>
+      </ul>
+
+      <iframe
+        class="map-frame"
+        loading="lazy"
+        allowfullscreen
+        src="https://maps.google.com/maps?q=Merlo%20Norte,%20Buenos%20Aires&t=&z=12&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <h3>Siempre Verde — Ponele verde a tu jardín</h3>
+    <p>Merlo Norte, Zona Oeste, Buenos Aires · Presupuestos sin cargo</p>
+    <div class="footer-links">
+      <a href="https://wa.me/5491157374882" target="_blank">📱 WhatsApp: 11 5737 4882</a>
+      <a href="https://www.instagram.com/siempre_verde2025/" target="_blank">📸 Instagram: @siempre_verde2025</a>
+    </div>
+    <p style="font-size: 0.8rem; opacity: 0.7;">© 2026 Siempre Verde Jardines. Todos los derechos reservados.</p>
+  </footer>
+
+  <a href="https://wa.me/5491157374882?text=Hola%20Siempre%20Verde!%20Quisiera%20hacer%20una%20consulta." target="_blank" class="wsp-float">
+    💬 Consultar ahora
+  </a>
+
+  <script>
+    // Configuración fácil de editar cuando pasen el descuento o rango
+    const PRECIO_M2 = 9500;
+    const MINIMO_MAYORISTA = 50; // m2 a partir de los cuales muestra aviso de descuento
+    let modoActual = 'm2';
+
+    function cambiarModo(modo) {
+      modoActual = modo;
+      document.getElementById('tab-m2').classList.toggle('active', modo === 'm2');
+      document.getElementById('tab-medidas').classList.toggle('active', modo === 'medidas');
+      document.getElementById('input-m2').style.display = modo === 'm2' ? 'block' : 'none';
+      document.getElementById('input-medidas').style.display = modo === 'medidas' ? 'block' : 'none';
+      calcular();
+    }
+
+    function calcular() {
+      let m2 = 0;
+      if (modoActual === 'm2') {
+        m2 = parseFloat(document.getElementById('metros').value) || 0;
+      } else {
+        const largo = parseFloat(document.getElementById('largo').value) || 0;
+        const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+        m2 = Math.ceil(largo * ancho);
+      }
+
+      const modalidad = document.getElementById('modalidad').value;
+      const totalMaterial = m2 * PRECIO_M2;
+      const formatoMoneda = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
+
+      document.getElementById('res-m2').textContent = `${m2} m²`;
+      document.getElementById('aviso-mayorista').style.display = m2 >= MINIMO_MAYORISTA ? 'block' : 'none';
+
+      let textoWsp = '';
+      if (modalidad === 'solo-venta') {
+        document.getElementById('res-precio').textContent = formatoMoneda.format(totalMaterial);
+        document.getElementById('nota-precio').textContent =
+          `Estimado solo material ($${PRECIO_M2.toLocaleString('es-AR')}/m²). Envío: consultar según zona.`;
+        textoWsp = `Hola Siempre Verde! Calculé ${m2} m² de Grama Bahiana (solo material, estimado ${formatoMoneda.format(totalMaterial)}). Quisiera consultar disponibilidad y costo de envío a mi zona.`;
+      } else {
+        document.getElementById('res-precio').textContent = `Desde ${formatoMoneda.format(totalMaterial)}`;
+        document.getElementById('nota-precio').textContent =
+          `Base de material ${formatoMoneda.format(totalMaterial)} + mano de obra de nivelación/colocación (a cotizar según estado del terreno).`;
+        textoWsp = `Hola Siempre Verde! Necesito presupuesto por ${m2} m² de Grama Bahiana CON COLOCACIÓN. ¿Me podrían pasar el valor estimado?`;
+      }
+
+      document.getElementById('btn-pedir-calc').href =
+        `https://wa.me/5491157374882?text=${encodeURIComponent(textoWsp)}`;
+    }
+
+    calcular();
+  </script>
+</body>
+</html>
